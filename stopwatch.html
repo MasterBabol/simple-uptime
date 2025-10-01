@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>simple uptime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Warnes&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&display=swap');
+    body { background-color: #00ff00; }
+
+    #stopwatch {
+      position: fixed;
+      font-size: 48px;
+      color: pink;
+      font-family: "Warnes", cursive;
+      text-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+  <script>
+    let curr_time = 0
+    setInterval(() => {
+      curr_time += 1;
+
+      const hours = Math.floor(curr_time / 3600);
+      const minutes = Math.floor((curr_time % 3600) / 60);
+      const seconds = Math.floor(curr_time % 60);
+
+      const stopwatch = document.getElementById('stopwatch');
+      stopwatch.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }, 1000);
+  </script>
+</head>
+<body>
+  <div id="stopwatch"></div>
+</body>
+</html>
